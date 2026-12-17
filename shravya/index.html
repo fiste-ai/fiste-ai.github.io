@@ -9,19 +9,25 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Fiste AI">
   <meta name="keywords" content="Shravya, श्रव्य, Nepali speech recognition, Nepali ASR, Nepali speech to text, नेपाली स्पिच टु टेक्स्ट, Fiste AI">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <script>
-    // Light or dark: what the reader chose last time, or else what their system uses. Set before anything is drawn.
     (function () {
       var theme;
       try { theme = localStorage.getItem("theme"); } catch (error) {}
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/avatar.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/figtree.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fiste AI">
@@ -38,15 +44,6 @@
   <meta name="twitter:title" content="Shravya: Nepali speech recognition">
   <meta name="twitter:description" content="A Nepali speech to text model from Fiste AI. 23.5% mean word error rate over five test sets. Runs on a processor.">
   <meta name="twitter:image" content="https://fiste-ai.github.io/assets/og-shravya.png">
-
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/mark.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/avatar.png">
-  <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500&display=swap">
 
   <script type="application/ld+json">
   {
@@ -77,7 +74,7 @@
         "name": "Shravya: Nepali speech recognition (speech to text) by Fiste AI",
         "inLanguage": "en",
         "datePublished": "2026-11-11",
-        "dateModified": "2026-11-13",
+        "dateModified": "2026-12-18",
         "isPartOf": {"@id": "https://fiste-ai.github.io/#website"},
         "about": {"@id": "https://fiste-ai.github.io/shravya/#software"},
         "primaryImageOfPage": "https://fiste-ai.github.io/assets/og-shravya.png"
@@ -112,58 +109,75 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the page</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" alt="" width="57" height="32"><img class="on-dark" src="/assets/mark-dark.svg" alt="" width="57" height="32">Fiste AI</a>
-      <nav aria-label="Main">
-        <a href="/shravya/" aria-current="page">Shravya</a>
-        <a href="/suseli/">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/#models">All models</a>
-        <a class="far" href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a class="far" href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-        <button class="theme" type="button" aria-label="Use the dark theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg></button>
-        <a class="cta keep" href="/contact/">Request a demo</a>
+      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" width="60" height="34" alt=""><img class="on-dark" src="/assets/mark-dark.svg" width="60" height="34" alt="">Fiste AI</a>
+      <button class="menu icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-links" hidden>
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
+      </button>
+      <nav id="site-links" aria-label="Main">
+        <details class="model-nav">
+          <summary>Models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+          <div class="model-links">
+            <a href="/shravya/" aria-current="page"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#shravya"/></svg><span>Shravya<small>Speech to text</small></span></a>
+            <a href="/suseli/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#suseli"/></svg><span>Suseli<small>Text to speech</small></span></a>
+            <a href="/rakshya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#rakshya"/></svg><span>Rakshya<small>Personal data detection</small></span></a>
+            <a href="/#models">All models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+          </div>
+        </details>
+        <a href="/#demos">Demos</a>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a class="compact-only" href="https://huggingface.co/fiste-ai">Hugging Face <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+        <a class="compact-only" href="https://github.com/fiste-ai">GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
       </nav>
+      <div class="utilities">
+        <a class="icon-button github" href="https://github.com/fiste-ai" aria-label="Fiste AI on GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg></a>
+        <button class="theme icon-button" type="button" aria-label="Use the dark theme" hidden>
+          <svg class="icon on-light" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+          <svg class="icon on-dark" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn cta" href="/contact/">Request a demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+      </div>
     </div>
   </header>
-
   <main id="main">
     <div class="hero">
-      <div class="wrap">
+      <div class="wrap split">
         <div>
-          <p class="kicker"><b>Released</b> &nbsp;/&nbsp; Nepali speech recognition</p>
-          <h1 lang="ne">श्रव्य<small lang="en">Shravya, Nepali speech to text.</small></h1>
-          <p class="lede">Play it a Nepali conversation, a phone call or a lecture with English mixed in, and it writes down what was said.</p>
+          <p class="kicker"><a href="/#models"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg> All models</a></p>
+          <h1>Shravya <span lang="ne">श्रव्य</span></h1>
+          <h2>Nepali speech to text</h2>
+          <p class="lede">Turn a Nepali conversation, phone call or lecture into Devanagari text. Shravya handles English mixed into Nepali and runs on a desktop CPU.</p>
           <div class="actions">
-            <a class="btn" href="https://huggingface.co/fiste-ai/shravya" rel="noopener">Get the model <span aria-hidden="true">&rarr;</span></a>
-            <a class="more" href="/contact/">Request a demo</a>
-            <a class="more" href="https://github.com/fiste-ai/shravya" rel="noopener">Code</a>
-            <a class="more" href="#live">Shravya Live <span aria-hidden="true">&darr;</span></a>
+            <a class="btn" href="https://huggingface.co/fiste-ai/shravya">Get the model <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+            <a class="btn quiet" href="#live">Shravya Live <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></a>
           </div>
+          <p class="helper"><a href="#use">Quickstart</a> &nbsp; · &nbsp; <a href="https://github.com/fiste-ai/shravya">GitHub</a> &nbsp; · &nbsp; <a href="/faq/#asr">Shravya FAQ</a></p>
         </div>
         <div class="plate">
-          <p class="state"><span class="dot" aria-hidden="true"></span>Version 0.1, 11 November 2026</p>
+          <div class="plate-top"><p class="status">Version 0.1 · 11 November 2026</p><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#shravya"/></svg></div>
           <dl class="glance">
-            <div><dt>23.5%</dt><dd>word error rate, the lowest of 20 systems in our benchmark</dd></div>
-            <div><dt>28&times;</dt><dd>faster than real time on a processor</dd></div>
+            <div><dt>23.5%</dt><dd>Mean word error rate on five Nepali test sets</dd></div>
+            <div><dt>28&times;</dt><dd>Real-time speed on an Intel Core i7-10700K</dd></div>
           </dl>
-          <p class="fine">Free for research and other non-commercial use, by request on Hugging Face. For a product or a paid service, <a href="/contact/">ask us for a licence</a>.</p>
+          <p class="fine">Free for research and other non-commercial use by request on Hugging Face. For a product or paid service, <a href="/contact/?topic=licence">ask about licensing</a>.</p>
         </div>
       </div>
-      <div class="range" aria-hidden="true"></div>
     </div>
 
     <div class="wrap">
       <section class="section" id="benchmark" aria-labelledby="benchmark-title">
-        <h2 class="label" id="benchmark-title">Benchmark</h2>
-        <p class="note">Word error rate in percent, lower is better.</p>
-<div class="scroll"><table class="scores">
+        <div class="section-head">
+          <h2 class="label" id="benchmark-title">Speech recognition benchmark</h2>
+          <a class="more" href="https://github.com/fiste-ai/shravya/blob/main/BENCHMARK.md">Full results &amp; methods <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+        </div>
+        <p class="note">Shravya had the lowest mean word error rate of the 20 systems in our published benchmark. The table shows the top ten. Scores are percentages, and lower is better.</p>
+<div class="scroll" role="region" aria-label="Word error rates by model" tabindex="0"><table class="scores">
 <thead><tr><th>Model</th><th>Size</th><th>Mean</th><th>FLEURS</th><th>IndicVoices</th><th>IndicVoices (phone)</th><th>Podcast</th><th>Code-switch</th></tr></thead>
 <tbody>
 <tr class="ours"><th scope="row"><a href="https://huggingface.co/fiste-ai/shravya" rel="noopener">Shravya 0.1</a></th><td>120M</td><td class="mean" style="--v:23.5"><b>23.5</b></td><td>23.9</td><td>11.8</td><td>13.8</td><td>34.1</td><td><b>33.7</b></td></tr>
@@ -178,26 +192,27 @@
 <tr><th scope="row"><a href="https://huggingface.co/ailabpvtltd/indicconformer-nepali-english-codemix-asr" rel="noopener">IndicConformer code-mix (AI Lab)</a></th><td>128M</td><td class="mean" style="--v:38.6">38.6</td><td>34.9</td><td>34.3</td><td>38.4</td><td>42.1</td><td>43.2</td></tr>
 </tbody>
 </table></div>
-        <p class="note">Shravya was trained on speech like these five test sets, and most of the other systems were not. All 20 systems and the method are in the <a href="https://github.com/fiste-ai/shravya/blob/main/BENCHMARK.md" rel="noopener">full benchmark</a>.</p>
+        <p class="note">Shravya trained on speech similar to these test sets. Most comparison systems did not. Phone calls are still difficult, and Shravya doesn’t add punctuation. <a href="/#demos">Listen to a sample and read its transcript</a>.</p>
       </section>
 
       <section class="section" id="use" aria-labelledby="use-title">
-        <h2 class="label" id="use-title">Use it</h2>
-        <p class="note">Request access on the <a href="https://huggingface.co/fiste-ai/shravya" rel="noopener">model page</a>, then:</p>
+        <h2 class="label" id="use-title">Transcribe a recording</h2>
+        <p class="note">Request access on <a href="https://huggingface.co/fiste-ai/shravya">Hugging Face</a>. After approval, run these commands with your audio file in place of <code>clip.wav</code>.</p>
         <div class="term">
-          <div class="term-bar"><span>Terminal</span><button class="copy" type="button" data-copy="#commands">Copy</button></div>
-<pre><code id="commands">pip install onnxruntime numpy soundfile soxr huggingface_hub
+          <div class="term-bar"><span>Terminal</span><button class="copy" type="button" data-copy="#commands" aria-live="polite" hidden>Copy</button></div>
+<pre tabindex="0"><code id="commands">pip install onnxruntime numpy soundfile soxr huggingface_hub
 hf auth login
 hf download fiste-ai/shravya --local-dir shravya-model
 python shravya-model/shravya.py clip.wav</code></pre>
         </div>
-        <p class="note">One Python file, no graphics card. No punctuation yet, and phone calls are still hard. Weights CC BY-NC 4.0, code MIT. Using it at work? <a href="/contact/">Ask for a demo or a commercial licence</a>.</p>
+        <p class="note">The Python runtime uses the MIT licence. The weights use CC BY-NC 4.0. Want to test your own audio first? <a href="/contact/">Request a demo</a>.</p>
       </section>
 
       <section class="section" id="live" aria-labelledby="live-title">
-        <h2 class="label" id="live-title">Shravya Live (preview)</h2>
-        <p class="note">Shravya Live writes the text while someone is still speaking, every 640 or 320 ms. When the speaker pauses it reads the phrase once more as a whole, and that is the text to keep. Word error rate in percent on the same five test sets.</p>
-<div class="scroll"><table class="scores">
+        <p class="kicker">Streaming preview · Version 0.1</p>
+        <h2 class="label" id="live-title">Shravya Live</h2>
+        <p class="note">Get a partial transcript every 640 or 320 ms while someone speaks. When the speaker pauses, Shravya Live reviews the whole phrase and returns a final transcript. Here’s the word error rate (%) for each mode on the same five test sets.</p>
+<div class="scroll" role="region" aria-label="Shravya Live modes" tabindex="0"><table class="scores">
 <thead><tr><th>Shravya Live</th><th>Mean</th><th>FLEURS</th><th>IndicVoices</th><th>IndicVoices (phone)</th><th>Podcast</th><th>Code-switch</th></tr></thead>
 <tbody>
 <tr><th scope="row">Live text, every 640 ms</th><td>28.4</td><td>31.4</td><td>17.1</td><td>21.4</td><td>35.3</td><td>36.8</td></tr>
@@ -205,13 +220,15 @@ python shravya-model/shravya.py clip.wav</code></pre>
 <tr><th scope="row">Final text of a phrase</th><td>23.5</td><td>24.5</td><td>13.6</td><td>16.1</td><td>30.9</td><td>32.5</td></tr>
 </tbody>
 </table></div>
+        <p class="note">The <code>live</code> folder is part of the <a href="#use">Shravya download</a>. Stream a recording with this command:</p>
         <div class="term">
-          <div class="term-bar"><span>Terminal</span><button class="copy" type="button" data-copy="#live-commands">Copy</button></div>
-<pre><code id="live-commands">python shravya-model/shravya.py --model shravya-model/live --stream clip.wav</code></pre>
+          <div class="term-bar"><span>Terminal</span><button class="copy" type="button" data-copy="#live-commands" aria-live="polite" hidden>Copy</button></div>
+<pre tabindex="0"><code id="live-commands">python shravya-model/shravya.py --model shravya-model/live --stream clip.wav</code></pre>
         </div>
-        <p class="note">It comes with the same download, in the folder <code>live</code>, and runs 8 times faster than real time on one thread of a desktop processor. It is a preview: measured on recordings, not yet on live calls.</p>
-        <p class="note">Beside the other streaming systems we have measured, the text each one writes live:</p>
-<div class="scroll"><table class="scores">
+        <p class="note">At 640 ms, Shravya Live ran at 8 times real-time speed on one CPU thread. We tested it on recordings fed in small blocks. We haven’t evaluated it on live calls yet.</p>
+        <h3>Streaming systems compared</h3>
+        <p class="note">Word error rate (%) for the text each model writes while the speaker is talking.</p>
+<div class="scroll" role="region" aria-label="Streaming systems compared" tabindex="0"><table class="scores">
 <thead><tr><th>Streaming system</th><th>Size</th><th>Step or look-ahead</th><th>Mean</th><th>FLEURS</th><th>IndicVoices</th><th>IndicVoices (phone)</th><th>Podcast</th><th>Code-switch</th></tr></thead>
 <tbody>
 <tr class="ours"><th scope="row"><a href="https://huggingface.co/fiste-ai/shravya" rel="noopener">Shravya Live</a></th><td>120M</td><td>640 ms</td><td><b>28.4</b></td><td><b>31.4</b></td><td><b>17.1</b></td><td><b>21.4</b></td><td><b>35.3</b></td><td><b>36.8</b></td></tr>
@@ -220,24 +237,10 @@ python shravya-model/shravya.py clip.wav</code></pre>
 <tr><th scope="row"><a href="https://huggingface.co/ampixa/ratna-asr" rel="noopener">Ratna (Ampixa Labs)</a></th><td>32M</td><td>320 ms</td><td>54.2</td><td>56.9</td><td>48.3</td><td>53.9</td><td>46.0</td><td>65.6</td></tr>
 </tbody>
 </table></div>
-        <p class="note">Shravya Live makes the fewest errors of the three, on every test set at 640 ms. It is also the largest: Ratna is about a quarter of its size and takes 2.7 times less processor time. Details are in the <a href="https://github.com/fiste-ai/shravya/blob/main/BENCHMARK.md#streaming-systems" rel="noopener">full benchmark</a>.</p>
+        <p class="note">At 640 ms, Shravya Live made the fewest errors of these three systems on every test set. It also used 2.7 times as much CPU time as Ratna, which is about a quarter of its size. <a href="https://github.com/fiste-ai/shravya/blob/main/BENCHMARK.md#streaming-systems">Read the streaming benchmark</a>.</p>
       </section>
     </div>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <p>Fiste AI, made in Nepal. &copy; 2026</p>
-      <nav aria-label="Footer">
-        <a href="/shravya/">Shravya</a>
-        <a href="/shravya/#live">Shravya Live</a>
-        <a href="/suseli/">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/contact/">Contact</a>
-        <a href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </footer>
 </body>
 </html>

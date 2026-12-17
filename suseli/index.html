@@ -3,199 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Suseli: Nepali text-to-speech by Fiste AI</title>
-  <meta name="description" content="Suseli (सुसेली) is a Nepali text-to-speech model we are building at Fiste AI. It is not released yet. This page says what it will do, lets you hear early samples, and says when you can try it.">
+  <title>Suseli | Nepali text-to-speech by Fiste AI</title>
+  <meta name="description" content="Listen to four early samples of Suseli (सुसेली), a Nepali text-to-speech (TTS) model in training at Fiste AI. Ask for early access or follow the model on Hugging Face.">
   <link rel="canonical" href="https://fiste-ai.github.io/suseli/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Fiste AI">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <script>
-    // Light or dark: what the reader chose last time, or else what their system uses. Set before anything is drawn.
     (function () {
       var theme;
       try { theme = localStorage.getItem("theme"); } catch (error) {}
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fiste AI">
-  <meta property="og:title" content="Suseli: Nepali text-to-speech">
-  <meta property="og:description" content="A Nepali text-to-speech model from Fiste AI. Not released yet.">
-  <meta property="og:url" content="https://fiste-ai.github.io/suseli/">
-  <meta property="og:image" content="https://fiste-ai.github.io/assets/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The fiste logo: a small bird's head over the Himalaya">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="ne_NP">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Suseli: Nepali text-to-speech">
-  <meta name="twitter:description" content="A Nepali text-to-speech model from Fiste AI. Not released yet.">
-  <meta name="twitter:image" content="https://fiste-ai.github.io/assets/og.png">
-
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/mark.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/avatar.png">
   <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500&display=swap">
-
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/figtree.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fiste AI">
+  <meta property="og:title" content="Suseli: Nepali text-to-speech">
+  <meta property="og:description" content="Hear four early samples of Suseli, a Nepali voice in training at Fiste AI.">
+  <meta property="og:url" content="https://fiste-ai.github.io/suseli/">
+  <meta property="og:image" content="https://fiste-ai.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Suseli, a voice for Nepali, by Fiste AI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ne_NP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Suseli: Nepali text-to-speech">
+  <meta name="twitter:description" content="Hear four early samples of Suseli, a Nepali voice in training at Fiste AI.">
+  <meta name="twitter:image" content="https://fiste-ai.github.io/assets/og.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://fiste-ai.github.io/#org",
-        "name": "Fiste AI",
-        "url": "https://fiste-ai.github.io/",
-        "logo": "https://fiste-ai.github.io/assets/mark.png",
-        "description": "Fiste AI is an AI lab for the Nepali language. Its models are Shravya, for speech recognition, Rakshya, for finding personal data in text, and Suseli, for text-to-speech.",
-        "email": "fistelabs@gmail.com",
-        "areaServed": "NP",
-        "sameAs": ["https://huggingface.co/fiste-ai", "https://github.com/fiste-ai"],
-        "contactPoint": [{
-          "@type": "ContactPoint",
-          "contactType": "sales and partnerships",
-          "email": "fistelabs@gmail.com",
-          "url": "https://fiste-ai.github.io/contact/",
-          "availableLanguage": ["en", "ne"]
-        }]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://fiste-ai.github.io/suseli/#page",
-        "url": "https://fiste-ai.github.io/suseli/",
-        "name": "Suseli: Nepali text-to-speech by Fiste AI",
-        "inLanguage": "en",
-        "isPartOf": {"@id": "https://fiste-ai.github.io/#website"},
-        "primaryImageOfPage": "https://fiste-ai.github.io/assets/og.png"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Fiste AI", "item": "https://fiste-ai.github.io/"},
-          {"@type": "ListItem", "position": 2, "name": "Suseli", "item": "https://fiste-ai.github.io/suseli/"}
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://fiste-ai.github.io/suseli/#page",
+    "url": "https://fiste-ai.github.io/suseli/",
+    "name": "Suseli: Nepali text-to-speech by Fiste AI",
+    "inLanguage": ["en", "ne"],
+    "publisher": {"@type": "Organization", "@id": "https://fiste-ai.github.io/#org", "name": "Fiste AI", "url": "https://fiste-ai.github.io/"},
+    "isPartOf": {"@id": "https://fiste-ai.github.io/#website"},
+    "primaryImageOfPage": "https://fiste-ai.github.io/assets/og.png",
+    "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Fiste AI", "item": "https://fiste-ai.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Suseli", "item": "https://fiste-ai.github.io/suseli/"}
+    ]}
   }
   </script>
-
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the page</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" alt="" width="57" height="32"><img class="on-dark" src="/assets/mark-dark.svg" alt="" width="57" height="32">Fiste AI</a>
-      <nav aria-label="Main">
-        <a href="/shravya/">Shravya</a>
-        <a href="/suseli/" aria-current="page">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/#models">All models</a>
-        <a class="far" href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a class="far" href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-        <button class="theme" type="button" aria-label="Use the dark theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg></button>
-        <a class="cta keep" href="/contact/">Request a demo</a>
+      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" width="60" height="34" alt=""><img class="on-dark" src="/assets/mark-dark.svg" width="60" height="34" alt="">Fiste AI</a>
+      <button class="menu icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-links" hidden>
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
+      </button>
+      <nav id="site-links" aria-label="Main">
+        <details class="model-nav">
+          <summary>Models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+          <div class="model-links">
+            <a href="/shravya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#shravya"/></svg><span>Shravya<small>Speech to text</small></span></a>
+            <a href="/suseli/" aria-current="page"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#suseli"/></svg><span>Suseli<small>Text to speech</small></span></a>
+            <a href="/rakshya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#rakshya"/></svg><span>Rakshya<small>Personal data detection</small></span></a>
+            <a href="/#models">All models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+          </div>
+        </details>
+        <a href="/#demos">Demos</a>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a class="compact-only" href="https://huggingface.co/fiste-ai">Hugging Face <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+        <a class="compact-only" href="https://github.com/fiste-ai">GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
       </nav>
+      <div class="utilities">
+        <a class="icon-button github" href="https://github.com/fiste-ai" aria-label="Fiste AI on GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg></a>
+        <button class="theme icon-button" type="button" aria-label="Use the dark theme" hidden>
+          <svg class="icon on-light" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+          <svg class="icon on-dark" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn cta" href="/contact/">Request a demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+      </div>
     </div>
   </header>
-
   <main id="main">
-    <div class="hero">
-      <div class="wrap even">
+    <div class="hero suseli">
+      <div class="wrap split even">
         <div>
-          <p class="kicker"><b>Not released yet</b> &nbsp;/&nbsp; Nepali text-to-speech</p>
-          <h1 lang="ne">सुसेली<small lang="en">Suseli, a voice for Nepali.</small></h1>
-          <p class="lede">You type Nepali, it reads it back the way a person from here would say it.</p>
+          <p class="kicker"><a href="/#models"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg> All models</a></p>
+          <h1>Suseli <span lang="ne">सुसेली</span></h1>
+          <h2>Nepali text to speech</h2>
+          <p class="lede">Suseli reads Nepali text aloud. Hear how the voice handles a greeting, a question and two scenes from Nepal.</p>
           <div class="actions">
-            <a class="btn" href="/contact/">Ask for early access <span aria-hidden="true">&rarr;</span></a>
-            <a class="more" href="https://huggingface.co/fiste-ai/suseli" rel="noopener">Follow the model page</a>
+            <a class="btn" href="/contact/?topic=suseli">Ask for early access <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+            <a class="more" href="https://huggingface.co/fiste-ai/suseli">Hugging Face <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
           </div>
+          <p class="helper">We’re still training Suseli. Model weights aren’t available yet. <a href="/faq/#tts">Read the TTS FAQ</a>.</p>
         </div>
-        <figure class="plate sample">
-          <figcaption class="state"><span class="dot open beat" aria-hidden="true"></span>In training <em>Early samples</em></figcaption>
+        <figure class="plate sample" id="samples">
+          <figcaption class="plate-top"><span class="status training">In training · Early samples</span><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#suseli"/></svg></figcaption>
           <ol class="tracks">
             <li class="track" data-src="/assets/suseli-hello.mp3">
-              <button type="button" class="play" aria-label="Play: Hello! I’m Suseli, a small voice learning to speak Nepali." aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-              <div class="track-text"><p class="ne" lang="ne">नमस्ते! म सुसेली हुँ, नेपाली बोल्न सिकिरहेको एउटा सानो आवाज।</p><p class="en">Hello! I’m Suseli, a small voice learning to speak Nepali.</p></div>
-              <span class="time">0:05</span>
-              <span class="bar" aria-hidden="true"><span></span></span>
+              <button type="button" class="play" aria-label="Play greeting" aria-pressed="false" hidden><svg class="icon i-play" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><svg class="icon i-pause" aria-hidden="true"><use href="/assets/icons.svg#pause"/></svg></button>
+              <noscript><a href="/assets/suseli-hello.mp3">Play</a></noscript>
+              <div><p class="ne" lang="ne">नमस्ते! म सुसेली हुँ, नेपाली बोल्न सिकिरहेको एउटा सानो आवाज।</p><p class="en">Hello! I’m Suseli, a small voice learning to speak Nepali.</p></div>
+              <span class="time">0:05</span><span class="bar" aria-hidden="true"></span>
             </li>
             <li class="track" data-src="/assets/suseli-question.mp3">
-              <button type="button" class="play" aria-label="Play: Did you know you hear a warbler’s whistle before you ever see the bird?" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-              <div class="track-text"><p class="ne" lang="ne">के तपाईंलाई थाहा छ, फिस्टो चरा देखिनुभन्दा पहिले नै यसको सुसेली सुनिन्छ?</p><p class="en">Did you know you hear a warbler’s whistle before you ever see the bird?</p></div>
-              <span class="time">0:06</span>
-              <span class="bar" aria-hidden="true"><span></span></span>
+              <button type="button" class="play" aria-label="Play the question about a warbler" aria-pressed="false" hidden><svg class="icon i-play" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><svg class="icon i-pause" aria-hidden="true"><use href="/assets/icons.svg#pause"/></svg></button>
+              <noscript><a href="/assets/suseli-question.mp3">Play</a></noscript>
+              <div><p class="ne" lang="ne">के तपाईंलाई थाहा छ, फिस्टो चरा देखिनुभन्दा पहिले नै यसको सुसेली सुनिन्छ?</p><p class="en">Did you know you hear a warbler’s whistle before you ever see the bird?</p></div>
+              <span class="time">0:06</span><span class="bar" aria-hidden="true"></span>
             </li>
             <li class="track" data-src="/assets/suseli-pokhara.mp3">
-              <button type="button" class="play" aria-label="Play: Seen from Pokhara at dawn, the sun turns the tip of Machhapuchhre gold." aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-              <div class="track-text"><p class="ne" lang="ne">बिहान सबेरै पोखराबाट हेर्दा, माछापुच्छ्रेको टुप्पो घामले सुनौलो बनाउँछ।</p><p class="en">Seen from Pokhara at dawn, the sun turns the tip of Machhapuchhre gold.</p></div>
-              <span class="time">0:06</span>
-              <span class="bar" aria-hidden="true"><span></span></span>
+              <button type="button" class="play" aria-label="Play Pokhara at dawn" aria-pressed="false" hidden><svg class="icon i-play" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><svg class="icon i-pause" aria-hidden="true"><use href="/assets/icons.svg#pause"/></svg></button>
+              <noscript><a href="/assets/suseli-pokhara.mp3">Play</a></noscript>
+              <div><p class="ne" lang="ne">बिहान सबेरै पोखराबाट हेर्दा, माछापुच्छ्रेको टुप्पो घामले सुनौलो बनाउँछ।</p><p class="en">Seen from Pokhara at dawn, the sun turns the tip of Machhapuchhre gold.</p></div>
+              <span class="time">0:06</span><span class="bar" aria-hidden="true"></span>
             </li>
             <li class="track" data-src="/assets/suseli-city.mp3">
-              <button type="button" class="play" aria-label="Play: In Kathmandu’s narrow lanes, old temples and new coffee shops stand side by side." aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-              <div class="track-text"><p class="ne" lang="ne">काठमाडौंका साँघुरा गल्लीहरूमा पुराना मन्दिर र नयाँ कफी पसलहरू सँगसँगै उभिएका छन्।</p><p class="en">In Kathmandu’s narrow lanes, old temples and new coffee shops stand side by side.</p></div>
-              <span class="time">0:07</span>
-              <span class="bar" aria-hidden="true"><span></span></span>
+              <button type="button" class="play" aria-label="Play Kathmandu’s narrow lanes" aria-pressed="false" hidden><svg class="icon i-play" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><svg class="icon i-pause" aria-hidden="true"><use href="/assets/icons.svg#pause"/></svg></button>
+              <noscript><a href="/assets/suseli-city.mp3">Play</a></noscript>
+              <div><p class="ne" lang="ne">काठमाडौंका साँघुरा गल्लीहरूमा पुराना मन्दिर र नयाँ कफी पसलहरू सँगसँगै उभिएका छन्।</p><p class="en">In Kathmandu’s narrow lanes, old temples and new coffee shops stand side by side.</p></div>
+              <span class="time">0:07</span><span class="bar" aria-hidden="true"></span>
             </li>
           </ol>
-          <p class="fine">We are still training and listening. The weights go up on Hugging Face when they sound right, not before.</p>
           <audio preload="none"></audio>
         </figure>
       </div>
-      <div class="range" aria-hidden="true"></div>
     </div>
-
     <div class="wrap">
       <section class="section" aria-labelledby="plans-title">
-        <h2 class="label" id="plans-title">What we are working on</h2>
-        <ol class="grid">
-          <li class="tile"><h3>Sounding like speech <span lang="ne">स्वाभाविक बोली</span></h3>
-            <p>Clear pronunciation, natural pauses, and the rise at the end of a question.</p></li>
+        <h2 class="label" id="plans-title">What we’re working on</h2>
+        <ul class="grid">
+          <li class="tile"><h3>Natural speech <span lang="ne">स्वाभाविक बोली</span></h3>
+            <p>Clear pronunciation, natural pauses and the rise in pitch at the end of a question.</p></li>
           <li class="tile"><h3>Tone of voice <span lang="ne">भाव</span></h3>
-            <p>Calm, cheerful or serious, when you ask for it.</p></li>
-          <li class="tile"><h3>More than one voice <span lang="ne">धेरै आवाज</span></h3>
-            <p>Built-in voices, and new ones only from people who have said yes.</p></li>
-          <li class="tile"><h3>Running on your own machine <span lang="ne">सानो र छिटो</span></h3>
-            <p>A small version for a laptop or a phone.</p></li>
-        </ol>
+            <p>Choosing a calm, cheerful or serious delivery for a passage.</p></li>
+          <li class="tile"><h3>More voices <span lang="ne">धेरै आवाज</span></h3>
+            <p>Built-in voices and new ones only with the speaker’s consent.</p></li>
+          <li class="tile"><h3>On-device speech <span lang="ne">सानो र छिटो</span></h3>
+            <p>A smaller model that can read text on a laptop or phone.</p></li>
+        </ul>
       </section>
-
       <section class="section" aria-labelledby="access-title">
         <h2 class="label" id="access-title">Early access</h2>
-        <p class="big">Want a Nepali voice for your product? Tell us what you need it for and we will come to you first.</p>
+        <p class="big">Where would a Nepali voice help your users? Tell us what you’d like Suseli to read.</p>
         <div class="actions">
-          <a class="btn" href="/contact/">Ask for early access <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/contact/?topic=suseli">Ask for early access <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
           <a class="more" href="mailto:fistelabs@gmail.com">fistelabs@gmail.com</a>
         </div>
       </section>
     </div>
   </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <p>Fiste AI, made in Nepal. &copy; 2026</p>
-      <nav aria-label="Footer">
-        <a href="/shravya/">Shravya</a>
-        <a href="/shravya/#live">Shravya Live</a>
-        <a href="/suseli/">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/contact/">Contact</a>
-        <a href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </footer>
 </body>
 </html>

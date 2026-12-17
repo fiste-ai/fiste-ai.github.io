@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nepali ASR, text-to-speech and privacy FAQ | Fiste AI</title>
+  <meta name="description" content="How does Nepali speech recognition work? Hear Nepali text-to-speech, compare ASR benchmarks, and learn how to access and license Shravya, Suseli and Rakshya.">
+  <link rel="canonical" href="https://fiste-ai.github.io/faq/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Fiste AI">
+  <meta name="keywords" content="Nepali ASR, Nepal ASR systems, Nepali speech recognition, Nepali speech to text, Nepali TTS, Nepali text-to-speech, Shravya, Suseli, Rakshya, श्रव्य, सुसेली, रक्षा, नेपाली बोली पहिचान">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (error) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/avatar.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/figtree.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fiste AI">
+  <meta property="og:title" content="Fiste AI | Questions about Nepali speech and privacy models">
+  <meta property="og:description" content="Answers about Nepali speech recognition, text-to-speech, redaction, model access and licences.">
+  <meta property="og:url" content="https://fiste-ai.github.io/faq/">
+  <meta property="og:image" content="https://fiste-ai.github.io/assets/og-fiste.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fiste AI. AI for Nepali. Built in Nepal. A blue print of Machhapuchhre.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ne_NP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fiste AI | Questions about Nepali speech and privacy models">
+  <meta name="twitter:description" content="Answers about Nepali speech recognition, text-to-speech, redaction, model access and licences.">
+  <meta name="twitter:image" content="https://fiste-ai.github.io/assets/og-fiste.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" width="60" height="34" alt=""><img class="on-dark" src="/assets/mark-dark.svg" width="60" height="34" alt="">Fiste AI</a>
+      <button class="menu icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-links" hidden>
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
+      </button>
+      <nav id="site-links" aria-label="Main">
+        <details class="model-nav">
+          <summary>Models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+          <div class="model-links">
+            <a href="/shravya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#shravya"/></svg><span>Shravya<small>Speech to text</small></span></a>
+            <a href="/suseli/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#suseli"/></svg><span>Suseli<small>Text to speech</small></span></a>
+            <a href="/rakshya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#rakshya"/></svg><span>Rakshya<small>Personal data detection</small></span></a>
+            <a href="/#models">All models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+          </div>
+        </details>
+        <a href="/#demos">Demos</a>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a href="/faq/" aria-current="page">FAQ</a>
+        <a class="compact-only" href="https://huggingface.co/fiste-ai">Hugging Face <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+        <a class="compact-only" href="https://github.com/fiste-ai">GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+      </nav>
+      <div class="utilities">
+        <a class="icon-button github" href="https://github.com/fiste-ai" aria-label="Fiste AI on GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg></a>
+        <button class="theme icon-button" type="button" aria-label="Use the dark theme" hidden>
+          <svg class="icon on-light" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+          <svg class="icon on-dark" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn cta" href="/contact/">Request a demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="hero">
+      <div class="wrap faq-head">
+        <div><p class="kicker">FAQ</p><h1>Common questions</h1></div>
+        <div>
+          <p class="lede">Learn how our Nepali speech and privacy models work, how to try them, and which licence applies to your project.</p>
+          <div class="actions"><a class="more" href="/contact/?topic=other">Ask the lab <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="section split qa" id="asr" aria-labelledby="asr-title">
+        <h2 class="label" id="asr-title">Speech recognition <span lang="ne">नेपाली बोली पहिचान</span></h2>
+        <div>
+          <details open class="qa-item" id="q-asr-what" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">What is Nepali ASR?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Automatic speech recognition (ASR) turns spoken Nepali into written text. <a href="/shravya/">Shravya</a> transcribes speech in Devanagari, including conversations where people switch between Nepali and English.</p></div>
+          </details>
+          <details class="qa-item" id="q-shravya-live" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">What is Shravya Live?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text"><a href="/shravya/#live">Shravya Live</a> is a streaming preview included in the Shravya download. It updates the transcript every 320 or 640 milliseconds and revises each phrase when the speaker pauses. We’ve tested it on recordings streamed in blocks.</p></div>
+          </details>
+          <details class="qa-item" id="q-shravya-accuracy" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">How accurate is Shravya?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Shravya’s mean word error rate was 23.5% across five test sets, the lowest among the 20 systems in our <a href="/shravya/#benchmark">published benchmark</a>. Shravya trained on similar speech, so results on your recordings can differ.</p></div>
+          </details>
+          <details class="qa-item" id="q-shravya-punctuation" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Does Shravya add punctuation?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">No. The current release writes words without punctuation. You can <a href="/#demos">compare a sample with its transcript</a> to see the difference.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="section split qa" id="tts" aria-labelledby="tts-title">
+        <h2 class="label" id="tts-title">Text to speech <span lang="ne">नेपाली पाठ वाचन</span></h2>
+        <div>
+          <details class="qa-item" id="q-tts-what" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">What is Nepali TTS?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Text-to-speech (TTS) turns written Nepali into audio. <a href="/suseli/">Suseli</a> is our Nepali voice. You can listen to four early samples, each with its original text and an English translation.</p></div>
+          </details>
+          <details class="qa-item" id="q-suseli-speak" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Can I use Suseli with my own text?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We’re still training Suseli. The samples are recordings, and we haven’t released model weights or set a release date. <a href="/contact/?topic=suseli">Request early access</a> to tell us about your project.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="section split qa" id="privacy" aria-labelledby="privacy-title">
+        <h2 class="label" id="privacy-title">Text privacy <span lang="ne">गोपनीयता</span></h2>
+        <div>
+          <details class="qa-item" id="q-our-models" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">What personal data can Rakshya find?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text"><a href="/rakshya/#finds">Rakshya 1.1</a> recognises 25 kinds of data, including names, addresses and Nepali citizenship numbers. It reads Nepali in Devanagari or Latin letters, Hindi and English. Always review the output for missed details.</p></div>
+          </details>
+          <details class="qa-item" id="q-data" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Does the Rakshya demo upload my text?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">No. The <a href="/rakshya/#try">demo</a> downloads a 41 MB model and runs the checks in your browser. Your text stays on your device.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="section split qa" id="nepal-systems" aria-labelledby="nepal-systems-title">
+        <h2 class="label" id="nepal-systems-title">Comparing systems</h2>
+        <div>
+          <details class="qa-item" id="q-compare" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">How should I compare Nepali speech recognition systems?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Compare results on the same audio with the same scoring rules. Check a category that matches your recordings, such as podcasts or mixed-language conversations. Our <a href="https://github.com/fiste-ai/shravya/blob/main/BENCHMARK.md">full benchmark</a> includes phone calls and explains how we score spelling differences.</p></div>
+          </details>
+          <details class="qa-item" id="q-systems" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Who else builds Nepali speech recognition models?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Our <a href="/shravya/#benchmark">comparison</a> includes Kriti Telephony v1 from Naamche Labs, Rani from Ampixa Labs, IndicConformer from AI4Bharat and models from AI Lab and BlackfireAI.</p></div>
+          </details>
+          <details class="qa-item" id="q-tts-voices" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">How can I compare Nepali text-to-speech voices?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Listen to the same passages in each voice. Include a question, a place name and a line with dates or numbers. Ask Nepali speakers to check pronunciation, pauses and emphasis.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="section split qa" id="fiste-ai" aria-labelledby="fiste-ai-title">
+        <h2 class="label" id="fiste-ai-title">The lab &amp; licences</h2>
+        <div>
+          <details class="qa-item" id="q-where" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Where is Fiste AI based?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We’re based in Kathmandu, Nepal. You can <a href="/contact/">write to us</a> in Nepali or English.</p></div>
+          </details>
+          <details class="qa-item" id="q-terms" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+            <summary itemprop="name">Can I use Fiste AI models commercially?</summary>
+            <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Rakshya 1.1 and Lite weights use Apache-2.0, which permits commercial use. The public Shravya weights use CC BY-NC 4.0. For a product or paid service, <a href="/contact/?topic=licence">ask us for a commercial licence</a>. Suseli is still in training.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

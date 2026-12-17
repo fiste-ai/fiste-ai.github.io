@@ -3,241 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Fiste AI: request a demo of Nepali speech recognition</title>
-  <meta name="description" content="Ask Fiste AI for a demo of Shravya, our Nepali speech recognition model, a commercial licence, a pilot for your call centre or newsroom, or early access to the Suseli voice.">
+  <title>Contact Fiste AI | Request a demo</title>
+  <meta name="description" content="Request a Nepali speech recognition demo, discuss a commercial licence for Shravya, plan a pilot, or ask for early access to the Suseli voice.">
   <link rel="canonical" href="https://fiste-ai.github.io/contact/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Fiste AI">
   <meta name="keywords" content="Fiste AI contact, Nepali speech recognition demo, Nepali ASR licence, Nepali TTS early access, Shravya demo, Suseli">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <script>
-    // Light or dark: what the reader chose last time, or else what their system uses. Set before anything is drawn.
     (function () {
       var theme;
       try { theme = localStorage.getItem("theme"); } catch (error) {}
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
-
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/avatar.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/figtree.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fiste AI">
   <meta property="og:title" content="Contact Fiste AI">
-  <meta property="og:description" content="Request a demo of Nepali speech recognition, a commercial licence, a pilot, or early access to the Suseli voice.">
+  <meta property="og:description" content="Request a demo of Nepali speech recognition, a commercial licence, a pilot, or early access to Suseli.">
   <meta property="og:url" content="https://fiste-ai.github.io/contact/">
   <meta property="og:image" content="https://fiste-ai.github.io/assets/og-fiste.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fiste AI, an AI lab for the Nepali language, with the fiste logo: a small bird's head over the Himalaya">
+  <meta property="og:image:alt" content="Fiste AI. AI for Nepali. Built in Nepal. A blue print of Machhapuchhre.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ne_NP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Fiste AI">
   <meta name="twitter:description" content="Request a demo of Nepali speech recognition, a commercial licence, a pilot, or early access to Suseli.">
   <meta name="twitter:image" content="https://fiste-ai.github.io/assets/og-fiste.png">
-
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/mark.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/avatar.png">
-  <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500&display=swap">
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://fiste-ai.github.io/#org",
-        "name": "Fiste AI",
-        "url": "https://fiste-ai.github.io/",
-        "logo": "https://fiste-ai.github.io/assets/mark.png",
-        "description": "Fiste AI is an AI lab for the Nepali language. Its models are Shravya, for speech recognition, Rakshya, for finding personal data in text, and Suseli, for text-to-speech.",
-        "email": "fistelabs@gmail.com",
-        "areaServed": "NP",
-        "sameAs": ["https://huggingface.co/fiste-ai", "https://github.com/fiste-ai"],
-        "contactPoint": [{
-          "@type": "ContactPoint",
-          "contactType": "sales and partnerships",
-          "email": "fistelabs@gmail.com",
-          "url": "https://fiste-ai.github.io/contact/",
-          "availableLanguage": ["en", "ne"]
-        }]
-      },
-      {
-        "@type": "ContactPage",
-        "@id": "https://fiste-ai.github.io/contact/#page",
-        "url": "https://fiste-ai.github.io/contact/",
-        "name": "Contact Fiste AI",
-        "inLanguage": "en",
-        "isPartOf": {"@id": "https://fiste-ai.github.io/#website"},
-        "about": {"@id": "https://fiste-ai.github.io/#org"}
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Fiste AI", "item": "https://fiste-ai.github.io/"},
-          {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://fiste-ai.github.io/contact/"}
-        ]
-      }
-    ]
+    "@type": "ContactPage",
+    "@id": "https://fiste-ai.github.io/contact/#page",
+    "url": "https://fiste-ai.github.io/contact/",
+    "name": "Contact Fiste AI",
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://fiste-ai.github.io/#website"},
+    "about": {
+      "@type": "Organization", "@id": "https://fiste-ai.github.io/#org", "name": "Fiste AI",
+      "url": "https://fiste-ai.github.io/", "email": "fistelabs@gmail.com",
+      "contactPoint": [{"@type": "ContactPoint", "contactType": "sales and partnerships",
+        "email": "fistelabs@gmail.com", "url": "https://fiste-ai.github.io/contact/", "availableLanguage": ["en", "ne"]}]
+    },
+    "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Fiste AI", "item": "https://fiste-ai.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://fiste-ai.github.io/contact/"}
+    ]}
   }
   </script>
-
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the page</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" alt="" width="57" height="32"><img class="on-dark" src="/assets/mark-dark.svg" alt="" width="57" height="32">Fiste AI</a>
-      <nav aria-label="Main">
-        <a href="/shravya/">Shravya</a>
-        <a href="/suseli/">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/#models">All models</a>
-        <a class="far" href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a class="far" href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-        <a class="keep" href="/contact/" aria-current="page">Contact</a>
-        <button class="theme" type="button" aria-label="Use the dark theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg></button>
+      <a class="brand" href="/" aria-label="Fiste AI home"><img class="on-light" src="/assets/mark.svg" width="60" height="34" alt=""><img class="on-dark" src="/assets/mark-dark.svg" width="60" height="34" alt="">Fiste AI</a>
+      <button class="menu icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-links" hidden>
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
+      </button>
+      <nav id="site-links" aria-label="Main">
+        <details class="model-nav">
+          <summary>Models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+          <div class="model-links">
+            <a href="/shravya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#shravya"/></svg><span>Shravya<small>Speech to text</small></span></a>
+            <a href="/suseli/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#suseli"/></svg><span>Suseli<small>Text to speech</small></span></a>
+            <a href="/rakshya/"><svg class="model-mark" aria-hidden="true"><use href="/assets/icons.svg#rakshya"/></svg><span>Rakshya<small>Personal data detection</small></span></a>
+            <a href="/#models">All models <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+          </div>
+        </details>
+        <a href="/#demos">Demos</a>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a class="compact-only" href="https://huggingface.co/fiste-ai">Hugging Face <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+        <a class="compact-only" href="https://github.com/fiste-ai">GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
       </nav>
+      <div class="utilities">
+        <a class="icon-button github" href="https://github.com/fiste-ai" aria-label="Fiste AI on GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg></a>
+        <button class="theme icon-button" type="button" aria-label="Use the dark theme" hidden>
+          <svg class="icon on-light" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+          <svg class="icon on-dark" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn cta" href="#contact-form" aria-current="page">Contact <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+      </div>
     </div>
   </header>
-
   <main id="main">
-    <div class="hero bare">
-      <div class="wrap contact">
+    <div class="hero">
+      <div class="wrap split contact">
         <div>
-          <p class="kicker"><b>Contact</b> &nbsp;/&nbsp; Fiste AI</p>
-          <h1 class="plain">Talk to us.<small>A demo, a licence, or a pilot on your own recordings.</small></h1>
-          <p class="lede">Tell us what you are building in Nepali. We read every message and answer within a few days.</p>
+          <p class="location"><img src="/assets/nepal.svg" width="17" height="21" alt="">Kathmandu, Nepal</p>
+          <h1>Talk to the lab.</h1>
+          <p class="lede">Tell us what you’re building or ask for a demo on your own recordings. Write in Nepali or English. We’ll reply within a few days.</p>
         </div>
         <div class="form-card">
-          <!-- Posts to our own contact worker, which stores the message. Without scripts the worker answers with a page. -->
-          <form id="contact-form" action="https://contact.fiste-ai.workers.dev/submit" method="POST">
-          <div class="row2">
-            <div class="field">
-              <label for="name">Your name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required>
+          <form id="contact-form" action="https://contact.fiste-ai.workers.dev/submit" method="post">
+            <div class="row2">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="organisation">Organisation <span class="opt">(optional)</span></label>
+                <input id="organisation" name="organisation" type="text" autocomplete="organization" maxlength="160">
+              </div>
             </div>
             <div class="field">
-              <label for="organisation">Organisation <span class="opt">(optional)</span></label>
-              <input id="organisation" name="organisation" type="text" autocomplete="organization">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
             </div>
-          </div>
-          <div class="field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="topic">What is this about?</label>
-            <select id="topic" name="topic" required>
-              <option value="Request a demo">Request a demo of Shravya</option>
-              <option value="Commercial licence">Commercial licence for Shravya</option>
-              <option value="Pilot or integration">Pilot or integration on our own recordings</option>
-              <option value="Early access to Suseli">Early access to Suseli, the Nepali voice</option>
-              <option value="Something else">Something else</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required
-                      placeholder="What kind of audio do you have, roughly how many hours a month, and what should come out of it?"></textarea>
-          </div>
-          <p class="hp" aria-hidden="true"><label for="company-website">Leave this field empty</label>
-            <input id="company-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></p>
-          <button class="btn send" type="submit">Send the message <span aria-hidden="true">&rarr;</span></button>
-          <p class="status-note" role="status" hidden></p>
-          <p class="fineprint">We use what you send only to answer you. No newsletter, and we pass it on to nobody.</p>
-        </form>
+            <div class="field">
+              <label for="topic">How can we help?</label>
+              <select id="topic" name="topic" required>
+                <option value="Request a demo" data-topic="demo">Request a Shravya demo</option>
+                <option value="Commercial licence" data-topic="licence">Commercial licence for Shravya</option>
+                <option value="Pilot or integration" data-topic="pilot">Pilot or integration</option>
+                <option value="Early access to Suseli" data-topic="suseli">Early access to Suseli</option>
+                <option value="Something else" data-topic="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" maxlength="5000" required placeholder="What would you like to try, and who is it for?"></textarea>
+            </div>
+            <p class="hp" aria-hidden="true"><label for="company-website">Leave this field empty</label>
+              <input id="company-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></p>
+            <button class="btn send" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+            <p class="status-note" role="status" hidden></p>
+            <p class="fineprint">We use your details only to reply to your message.</p>
+          </form>
         </div>
         <dl class="facts">
-          <div><dt>E-mail</dt><dd><a href="mailto:fistelabs@gmail.com">fistelabs@gmail.com</a></dd></div>
-          <div><dt>Where we are</dt><dd>Kathmandu, Nepal. We work in Nepali and in English.</dd></div>
-          <div><dt>Research use</dt><dd>Shravya is free for research and other non-commercial use. Ask on the
-            <a href="https://huggingface.co/fiste-ai/shravya" rel="noopener">model page</a>; no need to write here.</dd></div>
-          <div><dt>Bugs and questions</dt><dd>Open an issue on <a href="https://github.com/fiste-ai/shravya" rel="noopener">GitHub</a>.</dd></div>
+          <div><dt>Email us directly</dt><dd><a href="mailto:fistelabs@gmail.com">fistelabs@gmail.com</a></dd></div>
+          <div><dt>Model questions</dt><dd>Read the <a href="/faq/">FAQ</a> or report an issue on <a href="https://github.com/fiste-ai">GitHub</a>.</dd></div>
+          <div><dt>Research access</dt><dd>For non-commercial use, request Shravya on <a href="https://huggingface.co/fiste-ai/shravya">Hugging Face</a>.</dd></div>
+          <div><dt>Text privacy</dt><dd>Run the <a href="/rakshya/#try">Rakshya demo</a> locally in your browser.</dd></div>
         </dl>
       </div>
     </div>
-
     <div class="wrap">
       <section class="section" aria-labelledby="reasons-title">
-        <h2 class="label" id="reasons-title">What we can help with</h2>
+        <h2 class="label" id="reasons-title">Ways to work with us</h2>
         <div class="grid">
-          <div class="tile">
-            <h3>A demo on your audio</h3>
-            <p>Send a few recordings of the kind you actually deal with and we will show you what Shravya writes down.</p>
-          </div>
-          <div class="tile">
-            <h3>A commercial licence</h3>
-            <p>The public weights are non-commercial. To use Shravya in a product or a paid service, write to us and we will settle terms.</p>
-          </div>
-          <div class="tile">
-            <h3>A pilot or an integration</h3>
-            <p>Call centres, media and newsrooms, government records, research archives. We can tune for your audio and help you put it in place.</p>
-          </div>
-          <div class="tile">
-            <h3>Early access to Suseli</h3>
-            <p>Our Nepali text-to-speech voice is still in training. Tell us what you need it for and we will come to you first.</p>
-          </div>
+          <div class="tile"><h3>A demo on your audio</h3><p>Describe the recordings you work with. We can arrange a test and show you the transcript Shravya produces.</p></div>
+          <div class="tile"><h3>Commercial licensing</h3><p>Shravya’s public weights are for non-commercial use. Contact us to discuss using it in a paid product or service.</p></div>
+          <div class="tile"><h3>A pilot or integration</h3><p>We can help you evaluate speech recognition for a call centre, newsroom or research archive.</p></div>
+          <div class="tile"><h3>Early access to Suseli</h3><p>We’re training a Nepali voice. Tell us what kinds of text you’d like to hear and where you want to use it.</p></div>
         </div>
       </section>
     </div>
   </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <p>Fiste AI, made in Nepal. &copy; 2026</p>
-      <nav aria-label="Footer">
-        <a href="/shravya/">Shravya</a>
-        <a href="/shravya/#live">Shravya Live</a>
-        <a href="/suseli/">Suseli</a>
-        <a href="/rakshya/">Rakshya</a>
-        <a href="/contact/">Contact</a>
-        <a href="https://huggingface.co/fiste-ai" rel="noopener">Hugging Face</a>
-        <a href="https://github.com/fiste-ai" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </footer>
   <script>
     (function () {
-      var form = document.getElementById("contact-form");
-      if (!form) return;
-      var status = form.querySelector(".status-note");
-      var button = form.querySelector("button.send");
-      var address = "fistelabs@gmail.com";
+      const form = document.getElementById("contact-form");
+      const status = form.querySelector(".status-note");
+      const button = form.querySelector("button.send");
+      const topic = form.elements.topic;
+      const requested = new URLSearchParams(location.search).get("topic");
+      const option = Array.from(topic.options).find(item => item.dataset.topic === requested);
+      if (option) option.defaultSelected = true;
 
+      function hint() {
+        const prompts = {
+          demo: "What kind of recordings do you have? What would you like to see in the transcript?",
+          licence: "How would you use Shravya, and how much audio do you expect to process?",
+          pilot: "Which model would you like to test? Tell us about your current workflow.",
+          suseli: "What would you like Suseli to read? Where would people hear it?",
+          other: "What can we help you with?"
+        };
+        form.elements.message.placeholder = prompts[topic.selectedOptions[0].dataset.topic];
+      }
+      hint();
+      topic.addEventListener("change", hint);
       function say(text) { status.textContent = text; status.hidden = false; }
-      form.addEventListener("submit", function (event) {
-        if (!form.checkValidity()) return;
+      form.addEventListener("submit", async event => {
         event.preventDefault();
-
+        if (button.disabled || !form.checkValidity()) return;
         button.disabled = true;
-        say("Sending.");
-        fetch(form.action, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}})
-          .then(function (response) {
-            return response.json().catch(function () { return {ok: response.ok}; });
-          })
-          .then(function (result) {
-            if (result && result.ok) {
-              form.reset();
-              say("Thank you. Your message is with us and we will answer within a few days.");
-              return;
-            }
-            say(((result && result.error) || "That did not go through.") + " You can also write to " + address + ".");
-          })
-          .catch(function () {
-            say("That did not go through. Please write to " + address + " instead.");
-          })
-          .then(function () { button.disabled = false; });
+        say("Sending your message…");
+        try {
+          const response = await fetch(form.action, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}});
+          const result = await response.json();
+          if (response.ok && result.ok) {
+            form.reset();
+            hint();
+            say("Thank you. We received your message and will reply within a few days.");
+          } else {
+            say((result.error || "Your message couldn’t be sent.") + " You can also email fistelabs@gmail.com.");
+          }
+        } catch (error) {
+          say("We couldn’t confirm delivery. Please try again or write to fistelabs@gmail.com.");
+        } finally {
+          button.disabled = false;
+        }
       });
     })();
   </script>

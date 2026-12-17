@@ -1,179 +1,223 @@
-/* Fiste AI: the small script every page shares. Each part is an extra, and the pages read fine without it. */
+/* The pages, navigation links and sample files also work without this script. */
 (function () {
   "use strict";
 
-  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* Light or dark. The head of the page has already set the reader's choice, or their system's. The switch in the top
-     bar changes it and remembers; until it is used, the page follows the system. */
-  var root = document.documentElement;
-  var toggle = document.querySelector(".theme");
-  var colour = document.querySelector('meta[name="theme-color"]');
-  var system = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-
-  function show(theme) {
-    root.setAttribute("data-theme", theme);
-    if (toggle) toggle.setAttribute("aria-label", theme === "dark" ? "Use the light theme" : "Use the dark theme");
-    if (colour) colour.setAttribute("content", window.getComputedStyle(root).getPropertyValue("--paper").trim());
-  }
-  function chosen() {
-    try { return window.localStorage.getItem("theme"); } catch (error) { return null; }
-  }
-
-  show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { window.localStorage.setItem("theme", next); } catch (error) {}
+  const root = document.documentElement;
+  const theme = document.querySelector(".theme");
+  if (theme) {
+    const colour = document.querySelector('meta[name="theme-color"]');
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    function show(value) {
+      root.dataset.theme = value;
+      theme.setAttribute("aria-label", value === "dark" ? "Use the light theme" : "Use the dark theme");
+      colour.content = getComputedStyle(root).getPropertyValue("--paper").trim();
+    }
+    show(root.dataset.theme);
+    theme.hidden = false;
+    theme.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", next); } catch (error) {}
       show(next);
     });
-  }
-  if (system && system.addEventListener) {
-    system.addEventListener("change", function (event) {
-      if (!chosen()) show(event.matches ? "dark" : "light");
+    system.addEventListener("change", event => {
+      try { if (localStorage.getItem("theme")) return; } catch (error) {}
+      show(event.matches ? "dark" : "light");
     });
   }
 
-  /* The Himalaya drawn as a waveform: a row of bars, snow above the snow line. The stylesheet keeps them moving. */
-  var PEAKS = [[0.05, 0.30, 0.09], [0.18, 0.54, 0.10], [0.32, 0.40, 0.08], [0.46, 0.70, 0.10],
-               [0.64, 1.00, 0.13], [0.79, 0.58, 0.09], [0.93, 0.36, 0.08]];
-  var SNOW_LINE = 0.52;
+  const menu = document.querySelector(".menu");
+  if (menu) {
+    const links = document.getElementById("site-links");
+    const models = links.querySelector("details");
+    const expanded = () => menu.getAttribute("aria-expanded") === "true";
+    function setOpen(open) {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menu.querySelector("use").setAttribute("href", "/assets/icons.svg#" + (open ? "close" : "menu"));
+      if (!open) models.open = false;
+    }
+    function dismiss(event) {
+      if (menu.contains(event.target)) return;
+      if (!models.contains(event.target)) models.open = false;
+      if (!links.contains(event.target) || (event.type === "click" && event.target.closest("a"))) setOpen(false);
+    }
+    menu.hidden = false;
+    menu.addEventListener("click", () => setOpen(!expanded()));
+    document.addEventListener("click", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (models.open) {
+        models.open = false;
+        models.querySelector("summary").focus();
+      } else if (expanded()) {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+    matchMedia("(max-width: 980px)").addEventListener("change", () => setOpen(false));
+  }
 
+  /* The brand's skyline, also used by the social cover renderer. */
+  const peaks = [[.05, .30, .09], [.18, .54, .10], [.32, .40, .08], [.46, .70, .10], [.64, 1, .13], [.79, .58, .09], [.93, .36, .08]];
   function noise(n) {
-    var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
     return x - Math.floor(x);
   }
-
-  function height(t, n) {
-    var h = 0.08;
-    for (var k = 0; k < PEAKS.length; k++) {
-      var d = Math.abs(t - PEAKS[k][0]) / PEAKS[k][2];
-      if (d < 1) h = Math.max(h, PEAKS[k][1] * (1 - d) + 0.08 * d);
-    }
-    return Math.min(1, h * (0.9 + 0.2 * noise(n)));
-  }
-
   function draw(range) {
-    var style = window.getComputedStyle(range);
-    var pitch = (parseFloat(style.getPropertyValue("--bar")) || 8) + (parseFloat(style.getPropertyValue("--gap")) || 6);
-    var count = Math.ceil(range.clientWidth / pitch) + 1;
-    var tall = range.clientHeight;
-    var bars = "";
-    for (var i = 0; i < count; i++) {
-      var h = height(i / Math.max(1, count - 1), i);
-      var cap = h > SNOW_LINE ? Math.round((h - SNOW_LINE) * tall * (0.75 + 0.5 * noise(i + 99))) : 0;
-      bars += '<i style="--h:' + (h * 100).toFixed(1) + ";--i:" + i + ";--cap:" + cap + "px;--dip:" +
-              (0.7 + 0.18 * noise(i + 31)).toFixed(2) + ";--d:" + (620 + Math.round(noise(i + 7) * 760)) + 'ms"></i>';
+    const style = getComputedStyle(range);
+    const pitch = parseFloat(style.getPropertyValue("--bar")) + parseFloat(style.getPropertyValue("--gap"));
+    const count = Math.ceil(range.clientWidth / pitch) + 1;
+    const bars = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      let h = .08;
+      for (const [x, top, width] of peaks) {
+        const distance = Math.abs(i / (count - 1) - x) / width;
+        if (distance < 1) h = Math.max(h, top * (1 - distance) + .08 * distance);
+      }
+      h = Math.min(1, h * (.9 + .2 * noise(i)));
+      const cap = Math.max(0, Math.round((h - .52) * range.clientHeight * (.75 + .5 * noise(i + 99))));
+      const bar = document.createElement("i");
+      bar.style.setProperty("--h", (h * 100).toFixed(1));
+      bar.style.setProperty("--cap", `${cap}px`);
+      bars.append(bar);
     }
-    range.classList.toggle("still", calm);
-    range.innerHTML = bars;
-    range.setAttribute("data-width", range.clientWidth);
+    range.replaceChildren(bars);
   }
-
-  var ranges = [].slice.call(document.querySelectorAll(".range"));
-  ranges.forEach(draw);
-
-  var waiting = 0;
-  window.addEventListener("resize", function () {
-    clearTimeout(waiting);
-    waiting = setTimeout(function () {
-      ranges.forEach(function (range) {
-        if (Math.abs(range.clientWidth - Number(range.getAttribute("data-width"))) > 13) draw(range);
-      });
-    }, 150);
+  document.querySelectorAll(".range").forEach(range => {
+    if ("ResizeObserver" in window) new ResizeObserver(() => draw(range)).observe(range);
+    else draw(range);
   });
 
-  /* A skyline that is off the screen stops moving, so it costs nothing while nobody sees it. */
-  if ("IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("resting", !entry.isIntersecting);
-      });
-    });
-    ranges.forEach(function (range) { seen.observe(range); });
-  }
+  /* Each hex digit is one measured level, scaled from 0 to 15. No audio download until a listener presses play. */
+  document.querySelectorAll("[data-wave]").forEach(wave => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const line = document.createElementNS(svg.namespaceURI, "path");
+    const levels = Array.from(wave.dataset.wave, digit => parseInt(digit, 16) + 1);
+    svg.setAttribute("viewBox", `0 0 ${levels.length * 4} 36`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    line.setAttribute("d", levels.map((h, i) => `M${i * 4 + 2} ${18 - h}v${2 * h}`).join(""));
+    line.setAttribute("stroke", "currentColor");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("stroke-width", "2.3");
+    svg.append(line);
+    wave.append(svg, svg.cloneNode(true));
+  });
 
-  /* Samples: tracks that share one audio element. While one plays, the skyline in the hero moves with it. */
-  var skylines = [].slice.call(document.querySelectorAll(".hero .range"));
+  const samples = document.querySelectorAll(".sample");
+  samples.forEach(sample => {
+    const audio = sample.querySelector("audio");
+    const error = document.createElement("p");
+    error.className = "audio-error";
+    error.setAttribute("role", "status");
+    error.hidden = true;
+    sample.append(error);
+    let current;
+    let frame;
 
-  function clock(seconds) {
-    seconds = Math.max(0, Math.ceil(seconds || 0));
-    return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-  }
-
-  [].forEach.call(document.querySelectorAll(".sample"), function (sample) {
-    var audio = sample.querySelector("audio");
-    if (!audio) return;
-    var tracks = [].slice.call(sample.querySelectorAll(".track"));
-    var current = null;
-
-    function pressed(track, on) {
-      track.querySelector(".play").setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    function live(on) {
-      skylines.forEach(function (range) { range.classList.toggle("live", on); });
+    function state(playing) {
+      if (!current) return;
+      current.classList.toggle("playing", playing);
+      current.querySelector(".play").setAttribute("aria-pressed", String(playing));
+      const label = current.querySelector(".listen-label");
+      if (label) label.textContent = playing ? "Pause" : "Hear Suseli";
     }
     function progress() {
       if (!current) return;
-      var length = audio.duration || 0;
-      current.querySelector(".bar span").style.width = (length ? (audio.currentTime / length) * 100 : 0) + "%";
-      if (length) current.querySelector(".time").textContent = clock(length - audio.currentTime);
-      if (!audio.paused) requestAnimationFrame(progress);
+      const fraction = audio.duration ? audio.currentTime / audio.duration : 0;
+      current.style.setProperty("--progress", `${fraction * 100}%`);
+      const time = current.querySelector(".time");
+      if (time && audio.duration) time.textContent = "0:" + String(Math.round(audio.duration - audio.currentTime)).padStart(2, "0");
+      const seek = current.querySelector(".seek");
+      if (seek) seek.value = fraction * 100;
+      if (!audio.paused) frame = requestAnimationFrame(progress);
     }
-    function reset(track) {
-      track.querySelector(".bar span").style.width = "0";
-      track.querySelector(".time").textContent = track.getAttribute("data-length");
-      pressed(track, false);
-    }
-
-    tracks.forEach(function (track) {
-      track.setAttribute("data-length", track.querySelector(".time").textContent);
-      track.querySelector(".play").addEventListener("click", function () {
-        if (current === track) {
-          if (audio.paused) audio.play(); else audio.pause();
-          return;
-        }
-        if (current) {
-          audio.pause();
-          reset(current);
-        }
-        current = track;
-        audio.src = track.getAttribute("data-src");
-        audio.play();
-      });
-    });
-    audio.addEventListener("play", function () {
+    function reset() {
       if (!current) return;
-      pressed(current, true);
-      live(true);
+      cancelAnimationFrame(frame);
+      state(false);
+      current.classList.remove("started");
+      current.style.removeProperty("--progress");
+      const time = current.querySelector(".time");
+      if (time) time.textContent = time.dataset.length;
+      const seek = current.querySelector(".seek");
+      if (seek) seek.value = 0;
+      current = null;
+    }
+    function play(track) {
+      error.hidden = true;
+      if (current !== track) {
+        audio.pause();
+        reset();
+        current = track;
+        audio.src = track.dataset.src;
+      } else if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+      audio.play().catch(reason => {
+        if (reason.name === "AbortError" || track !== current) return;
+        reset();
+        error.textContent = "The recording couldn’t play. Please try again.";
+        error.hidden = false;
+      });
+    }
+    sample.querySelectorAll(".track").forEach(track => {
+      const button = track.querySelector(".play");
+      button.hidden = false;
+      button.addEventListener("click", () => play(track));
+      const time = track.querySelector(".time");
+      if (time) time.dataset.length = time.textContent;
+      const wave = track.querySelector(".recording .wave");
+      if (!wave) return;
+      const seek = document.createElement("input");
+      seek.type = "range";
+      seek.className = "seek";
+      seek.value = 0;
+      seek.setAttribute("aria-label", "Seek within Suseli’s introduction");
+      seek.addEventListener("input", () => {
+        if (track !== current) play(track);
+        if (audio.duration) audio.currentTime = audio.duration * seek.value / 100;
+      });
+      audio.addEventListener("loadedmetadata", () => {
+        if (current === track && seek.value > 0) audio.currentTime = audio.duration * seek.value / 100;
+      });
+      wave.removeAttribute("aria-hidden");
+      wave.append(seek);
+    });
+    audio.addEventListener("play", () => {
+      samples.forEach(other => { if (sample !== other) other.querySelector("audio").pause(); });
+      if (current) current.classList.add("started");
+      state(true);
+    });
+    audio.addEventListener("playing", () => {
+      cancelAnimationFrame(frame);
       progress();
     });
-    audio.addEventListener("pause", function () {
-      if (current) pressed(current, false);
-      live(false);
+    audio.addEventListener("pause", () => {
+      cancelAnimationFrame(frame);
+      state(false);
     });
-    audio.addEventListener("ended", function () {
-      if (current) reset(current);
-      current = null;
-      live(false);
-    });
+    audio.addEventListener("timeupdate", () => { if (audio.paused) progress(); });
+    audio.addEventListener("ended", reset);
   });
 
-  /* Copy buttons: data-copy holds a selector for the text to copy. */
-  [].forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
-    if (!navigator.clipboard) {
-      button.hidden = true;
-      return;
-    }
-    button.addEventListener("click", function () {
-      var source = document.querySelector(button.getAttribute("data-copy"));
-      if (!source) return;
-      navigator.clipboard.writeText(source.textContent).then(function () {
-        var label = button.textContent;
+  document.querySelectorAll("[data-copy]").forEach(button => {
+    const source = document.querySelector(button.dataset.copy);
+    if (!navigator.clipboard || !source) return;
+    button.hidden = false;
+    let timer;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent);
         button.textContent = "Copied";
-        setTimeout(function () { button.textContent = label; }, 1600);
-      });
+      } catch (error) {
+        window.getSelection().selectAllChildren(source);
+        button.textContent = "Select and copy";
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = "Copy"; }, 1800);
     });
   });
 })();
